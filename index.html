@@ -199,7 +199,7 @@ function route(){
 }
 window.addEventListener("hashchange", route);
 /* Phrases « Le saviez-vous ? » : une différente chaque semaine. On peut en ajouter ici. */
-const FAITS=["Les pieuvres ont trois cœurs : deux pour leurs branchies et un pour le reste du corps.","La lumière du Soleil met environ 8 minutes pour arriver jusqu’à la Terre.","Les tardigrades, des animaux de moins d’un millimètre, ont survécu au vide de l’espace lors d’une expérience en 2007.","Une banane contient un peu de potassium 40, un élément naturellement radioactif, en quantité totalement inoffensive."];
+const FAITS=["Le diamant et la mine d’un crayon sont faits du même élément, le carbone : seule la façon dont les atomes sont rangés change.","Un éclair chauffe l’air autour de lui à environ 30 000 °C, bien plus que la surface du Soleil.","Le cœur humain bat environ 100 000 fois par jour."];
 $("#fait").textContent=FAITS[Math.floor(Date.now()/604800000)%FAITS.length];
 const d0=ARTICLES[0].date, nb=ARTICLES.filter(a=>a.date===d0).length;
 $("#dateline").textContent="Édition du "+d0+" : "+nb+(nb>1?" nouveaux articles":" nouvel article");
