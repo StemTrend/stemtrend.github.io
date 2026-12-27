@@ -254,6 +254,7 @@ body[data-p="x"] .mast .filters button[aria-pressed="true"]{border-bottom-color:
 .srcs ol{padding-left:1.3em;font-size:.95rem;line-height:1.5}
 .srcs li{margin-bottom:.8em;overflow-wrap:anywhere}
 .srcs a{color:var(--accent);font-weight:600;white-space:nowrap}
+.vide{font-family:var(--head);color:var(--muted);text-align:center;margin:0 0 10px;padding:8px 0}
 </style>
 </head>
 <body>
@@ -438,7 +439,7 @@ function item(a,t){
   return `<a class="it ${t}" href="#${a.id}" style="--dom:${dom(a)}">${pic(a,t)}<span class="cat">${esc(a.domaine)}</span><h2>${esc(a.titre)}</h2><p>${esc(a.chapo)}</p><span class="by">Par ${esc(a.auteur)} · ${esc(a.date)}</span></a>`;
 }
 function section(d,l,lien){
-  return `<section class="sec"><div class="sec-h"><h2>${esc(d)}</h2>${lien?`<button type="button" class="all" data-f="${esc(d)}">Tout voir »</button>`:""}</div><div class="cols"><div>${l.map(a=>item(a,"col")).join("")}</div></div></section>`;
+  return `<section class="sec"><div class="sec-h"><h2>${esc(d)}</h2>${lien&&l.length?`<button type="button" class="all" data-f="${esc(d)}">Tout voir »</button>`:""}</div>${l.length?`<div class="cols"><div>${l.map(a=>item(a,"col")).join("")}</div></div>`:`<p class="vide">Aucun article pour le moment. Revenez bientôt !</p>`}</section>`;
 }
 function drawList(){
   const st=document.querySelector(".strip"); if(st) st.hidden=filtre!=="Tous";
@@ -449,7 +450,8 @@ function drawList(){
   }
   const une=ARTICLES[0], cote=ARTICLES.slice(1,3), reste=ARTICLES.slice(3);
   let h=`<div class="front"><div class="main">${item(une,"big")}</div>`+(cote.length?`<div class="side">${cote.map(a=>item(a,"sm")).join("")}</div>`:"")+`</div>`;
-  Object.keys(DOMAINES).forEach(d=>{const l=reste.filter(a=>a.domaine===d); if(l.length) h+=section(d,l,true);});
+  const nb=d=>ARTICLES.filter(a=>a.domaine===d).length;
+  Object.keys(DOMAINES).filter(d=>nb(d)>0).forEach(d=>{h+=section(d,ARTICLES.filter(a=>a.domaine===d),true);});
   list.innerHTML=h;
 }
 list.addEventListener("click",e=>{const b=e.target.closest("button.all"); if(!b) return; filtre=b.dataset.f; drawFilters(); drawList(); window.scrollTo(0,filters.offsetTop-10);});
